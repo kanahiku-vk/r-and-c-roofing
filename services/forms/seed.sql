@@ -10,3 +10,23 @@ VALUES (
   'R&C Roofing Contractors',
   '["http://localhost:4321","https://*.vercel.app","https://roofinspectionhawaii.com","https://www.roofinspectionhawaii.com"]'
 );
+
+INSERT OR REPLACE INTO sites (slug, name, notify_email, from_email, from_name, allowed_origins)
+VALUES (
+  'kuroda-autobody',
+  'Kuroda Autobody',
+  'cori@kurodaautobody.com, deepak@kanahiku.com',
+  'Kuroda Autobody <info@kurodaautobody.com>',
+  'Kuroda Autobody',
+  '["http://localhost:4321","https://*.vercel.app","https://kurodaautobody.com","https://www.kurodaautobody.com"]'
+);
+
+INSERT OR REPLACE INTO sites (slug, name, notify_email, from_email, from_name, allowed_origins)
+VALUES (
+  'kuroda-careers',
+  'Kuroda Autobody',
+  'info@kurodaautobody.com, cori@kurodaautobody.com, deepak@kanahiku.com',
+  'Kuroda Autobody <info@kurodaautobody.com>',
+  'Kuroda Autobody',
+  '["http://localhost:4321","https://*.vercel.app","https://kurodaautobody.com","https://www.kurodaautobody.com"]'
+);
