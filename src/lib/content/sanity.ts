@@ -1195,13 +1195,34 @@ const SITEMAP_SERVICE_PAGES_QUERY = /* groq */ `
   }
 `;
 
+const SITEMAP_SINGLETON_PAGES_QUERY = /* groq */ `
+  *[_id in ["singleton-home", "singleton-contact", "singleton-reviews", "singleton-service-areas"]]{
+    _id,
+    _updatedAt
+  }
+`;
+
+const SINGLETON_PAGE_PATHS: Record<string, string> = {
+  'singleton-home': '/',
+  'singleton-contact': '/contact',
+  'singleton-reviews': '/reviews',
+  'singleton-service-areas': '/service-areas',
+};
+
 export async function getSanitySitemapContent(): Promise<SitemapContentEntry[]> {
-  const [blogs, services] = await Promise.all([
+  const [blogs, services, singletons] = await Promise.all([
     sanityClient.fetch<Array<{ slug: string; _updatedAt?: string; publishDate?: string }>>(SITEMAP_BLOG_POSTS_QUERY).catch(() => []),
     sanityClient.fetch<Array<{ slug: string; _updatedAt?: string }>>(SITEMAP_SERVICE_PAGES_QUERY).catch(() => []),
+    sanityClient.fetch<Array<{ _id: string; _updatedAt?: string }>>(SITEMAP_SINGLETON_PAGES_QUERY).catch(() => []),
   ]);
 
   const entries: SitemapContentEntry[] = [];
+
+  for (const s of singletons ?? []) {
+    const path = SINGLETON_PAGE_PATHS[s?._id];
+    if (!path) continue;
+    entries.push({ path, lastmod: s._updatedAt ? s._updatedAt.slice(0, 10) : undefined });
+  }
 
   for (const s of services ?? []) {
     if (!s?.slug) continue;

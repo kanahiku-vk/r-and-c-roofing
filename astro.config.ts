@@ -16,6 +16,10 @@ import type { AstroIntegration } from 'astro';
 import astrowind from './vendor/integration';
 
 import { readingTimeRemarkPlugin, responsiveTablesRehypePlugin } from './src/utils/frontmatter';
+import { CASE_VARIANT_REDIRECTS, LEGACY_REDIRECTS } from './src/config/redirects';
+import canonicalRedirects from './src/integrations/canonical-redirects';
+
+const CANONICAL_ORIGIN = 'https://www.roofinspectionhawaii.com';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
@@ -35,28 +39,7 @@ export default defineConfig({
     },
   }),
 
-  redirects: {
-    '/insurance-claim-help': '/claims',
-    '/insurance-claim-help/how-the-claim-process-works': '/claims/how-the-claim-process-works',
-    '/insurance-claim-help/denied-or-underpaid-claims': '/claims/denied-or-underpaid-claims',
-    '/my-roof-is-leaking': '/roof-problems/my-roof-is-leaking',
-    '/storm-damage-on-my-roof': '/roof-problems/storm-damage-on-my-roof',
-    '/my-roof-is-at-end-of-life': '/roof-problems/my-roof-is-at-end-of-life',
-    '/my-insurance-claim-was-denied': '/roof-problems/my-insurance-claim-was-denied',
-    '/buying-or-selling-a-home': '/roof-problems/buying-or-selling-a-home',
-    '/preparing-for-hurricane-season': '/roof-problems/preparing-for-hurricane-season',
-    '/roof-inspections/pre-listing-sellers-roof-inspection': '/roof-inspections/pre-listing-roof-inspection',
-    '/roof-inspection': '/roof-inspections',
-    '/services/roofing-materials/tile-roofing-clay-and-concrete': '/services/roofing-materials/tile-roofing',
-    '/services/roofing-materials/slate-and-rubber-slate-roofing': '/services/roofing-materials/slate-roofing',
-    '/privacy': '/privacy-policy',
-    '/terms': '/terms-of-service',
-    '/accessibility-statement': '/accessibility',
-    '/about/gallery': '/about/our-story',
-    '/gallery': '/about/our-story',
-    '/sitemap-index.xml': '/sitemap.xml',
-    '/sitemap-0.xml': '/sitemap.xml',
-  },
+  redirects: LEGACY_REDIRECTS,
 
   // Prefetch links as they enter the viewport for snappier navigations
   // (works together with <ClientRouter />, which enables prefetch by default).
@@ -132,6 +115,12 @@ export default defineConfig({
 
     astrowind({
       config: './src/config.yaml',
+    }),
+
+    canonicalRedirects({
+      origin: CANONICAL_ORIGIN,
+      redirects: LEGACY_REDIRECTS,
+      caseVariants: CASE_VARIANT_REDIRECTS,
     }),
   ],
 

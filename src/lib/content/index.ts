@@ -23,6 +23,7 @@ import {
 } from './sanity';
 import { blogPosts as localBlogPosts } from '../../data/pages/blogPosts';
 import { contactHelpOptions as localContactHelpOptions } from '../../data/pages/contact';
+import { LEGACY_REDIRECT_PATHS } from '../../config/redirects';
 
 export async function getHomeContent(): Promise<HomePageContent> {
   const page = await getSanityHomeContent();
@@ -278,27 +279,14 @@ export async function getBlogPostSlugs(): Promise<string[]> {
   return [...new Set([...localSlugs, ...sanitySlugs])];
 }
 
-const REDIRECT_PATHS = new Set([
-  '/insurance-claim-help',
-  '/insurance-claim-help/how-the-claim-process-works',
-  '/insurance-claim-help/denied-or-underpaid-claims',
-  '/my-roof-is-leaking',
-  '/storm-damage-on-my-roof',
-  '/my-roof-is-at-end-of-life',
-  '/my-insurance-claim-was-denied',
-  '/buying-or-selling-a-home',
-  '/preparing-for-hurricane-season',
-  '/roof-inspections/pre-listing-sellers-roof-inspection',
-  '/roof-inspection',
-  '/services/roofing-materials/tile-roofing-clay-and-concrete',
-  '/services/roofing-materials/slate-and-rubber-slate-roofing',
-  '/privacy',
-  '/terms',
-  '/accessibility-statement',
-  '/about/gallery',
-  '/gallery',
-  '/sitemap-0.xml',
-]);
+const REDIRECT_PATHS = LEGACY_REDIRECT_PATHS;
+
+/** Code-only pages with no CMS document. Update the date when the page copy changes. */
+const STATIC_PAGE_LASTMOD: Record<string, string> = {
+  '/privacy-policy': '2026-09-29',
+  '/terms-of-service': '2026-10-01',
+  '/accessibility': '2026-09-18',
+};
 
 const pageModules = import.meta.glob('/src/pages/**/*.astro');
 
@@ -336,10 +324,23 @@ export async function getSitemapEntries(): Promise<SitemapEntry[]> {
     map.set(p, undefined);
   }
 
+  for (const [path, lastmod] of Object.entries(STATIC_PAGE_LASTMOD)) {
+    if (map.has(path)) map.set(path, lastmod);
+  }
+
   // Overlay Sanity entries with authentic lastmod timestamps
   for (const entry of sanityEntries) {
     if (REDIRECT_PATHS.has(entry.path) || isHiddenNavHref(entry.path)) continue;
-    map.set(entry.path, entry.lastmod);
+    map.set(entry.path, entry.lastmod ?? map.get(entry.path));
+  }
+
+  const latestBlogLastmod = sanityEntries
+    .filter((entry) => entry.path.startsWith('/blog/') && entry.lastmod)
+    .map((entry) => entry.lastmod!)
+    .sort()
+    .at(-1);
+  if (map.has('/blog') && latestBlogLastmod) {
+    map.set('/blog', latestBlogLastmod);
   }
 
   const entries: SitemapEntry[] = [];
