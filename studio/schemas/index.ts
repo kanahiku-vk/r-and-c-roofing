@@ -9,6 +9,7 @@ import { roofingMaterials, roofingMaterialsSection } from './singletons/roofingM
 import { lead } from './documents/lead';
 import { servicePage } from './documents/servicePage';
 import { blogPost } from './documents/blogPost';
+import { createMassicSitePageSchema } from '@massic/sections/sanity';
 
 // Navigation objects
 import { navLink, navSubLink } from './objects/navLink';
@@ -53,6 +54,7 @@ import {
 } from './objects/sectionObjects';
 
 export const schemaTypes = [
+  createMassicSitePageSchema((path) => !path.startsWith('/massic-pilot/')),
   // Documents
   siteNavigation,
   siteFooter,

@@ -1,10 +1,8 @@
 site:
   name: R&C Roofing
-  site: 'https://www.roofinspectionhawaii.com'
+  site: 'https://rc-roofing-massic-pilot.vercel.app'
   base: '/'
   trailingSlash: false
-
-  googleSiteVerificationId: mVkD6aA1QxxRzrvp1axFDrFNoyzDEuUHpNJiahPzRZI
 
 # Default SEO metadata
 metadata:
@@ -13,8 +11,8 @@ metadata:
     template: '%s — R&C Roofing'
   description: 'Professional roofing services including inspections, repairs, replacements, and insurance claim help. HAAG Certified. Serving homeowners, property managers, and contractors.'
   robots:
-    index: true
-    follow: true
+    index: false
+    follow: false
   openGraph:
     site_name: R&C Roofing
     images:

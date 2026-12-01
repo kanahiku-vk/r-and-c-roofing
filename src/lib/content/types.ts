@@ -468,6 +468,8 @@ export interface BlogPost {
   excerpt: string;
   publishDate: string;
   author?: string;
+  massicHero?: unknown[] | null;
+  massicBody?: unknown[] | null;
   image?: ContentImage;
   imagePlaceholder?: string;
   meta: {

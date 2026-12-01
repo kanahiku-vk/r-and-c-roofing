@@ -7,6 +7,8 @@ import BlogArticleImage from '~/components/blog/BlogArticleImage.astro';
 import BlogArticleBody from '~/components/blog/BlogArticleBody.astro';
 import BlogSidebar from '~/components/blog/BlogSidebar.astro';
 import { Icon } from 'astro-icon/components';
+import { MassicBody, MassicSection } from '@massic/sections/astro';
+import { collectHeadings, headingIdMap, isMassicSection } from '@massic/sections/core';
 import { getFormattedDate } from '~/utils/utils';
 import { getBlogPost } from '~/lib/content';
 import { getArticleToc, getLeadInlineImages, shouldUsePortableBody } from '~/lib/content/blogArticle';
@@ -26,7 +28,10 @@ const publishDate = new Date(post.publishDate);
 const usePortableBody = shouldUsePortableBody(post);
 const leadParagraphs = usePortableBody ? [] : post.heroParagraphs.length ? post.heroParagraphs : post.body;
 const leadImages = getLeadInlineImages(post);
-const toc = getArticleToc(post);
+const massicHeadings = collectHeadings(post.massicBody ?? []);
+const nativeToc = getArticleToc(post);
+const toc = nativeToc.length ? nativeToc : massicHeadings.map(({ id, text }) => ({ id, title: text, level: 2 as const }));
+const massicHero = post.massicHero?.find(isMassicSection);
 
 const metadata = {
   title: post.meta.title,
@@ -57,13 +62,24 @@ const metadata = {
             All articles
           </a>
 
-          <h1 class="text-[42px] md:text-[56px] font-normal leading-[105%] tracking-tighter font-heading text-heading mb-4">
-            {post.title}
-          </h1>
-          <p class="text-[14px] md:text-[15px] font-medium text-muted mb-8">
-            <time datetime={post.publishDate}>{getFormattedDate(publishDate)}</time>
-            {post.author ? ` · ${post.author}` : ''}
-          </p>
+          {massicHero ? (
+            <MassicSection section={massicHero} headingLevel={1} article>
+              <p class="text-sm font-medium text-muted">
+                <time datetime={post.publishDate}>{getFormattedDate(publishDate)}</time>
+                {post.author ? ` · ${post.author}` : ''}
+              </p>
+            </MassicSection>
+          ) : (
+            <Fragment>
+              <h1 class="text-[42px] md:text-[56px] font-normal leading-[105%] tracking-tighter font-heading text-heading mb-4">
+                {post.title}
+              </h1>
+              <p class="text-[14px] md:text-[15px] font-medium text-muted mb-8">
+                <time datetime={post.publishDate}>{getFormattedDate(publishDate)}</time>
+                {post.author ? ` · ${post.author}` : ''}
+              </p>
+            </Fragment>
+          )}
 
           {post.image?.src && <BlogArticleImage image={post.image} eager isHero class="mb-8 mt-0" />}
 
@@ -92,6 +108,7 @@ const metadata = {
           }
 
           <BlogArticleBody post={post} />
+          {post.massicBody?.length ? <MassicBody blocks={post.massicBody} headingIds={headingIdMap(massicHeadings)} article /> : null}
         </article>
       </div>
     </div>

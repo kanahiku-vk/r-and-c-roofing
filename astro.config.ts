@@ -6,6 +6,7 @@ import { defineConfig, fontProviders } from 'astro/config';
 import { unified } from '@astrojs/markdown-remark';
 
 import vercel from '@astrojs/vercel';
+import massic from '@massic/sections/integration';
 import tailwindcss from '@tailwindcss/vite';
 import mdx from '@astrojs/mdx';
 import partytown from '@astrojs/partytown';
@@ -16,10 +17,7 @@ import type { AstroIntegration } from 'astro';
 import astrowind from './vendor/integration';
 
 import { readingTimeRemarkPlugin, responsiveTablesRehypePlugin } from './src/utils/frontmatter';
-import { CASE_VARIANT_REDIRECTS, LEGACY_REDIRECTS } from './src/config/redirects';
-import canonicalRedirects from './src/integrations/canonical-redirects';
-
-const CANONICAL_ORIGIN = 'https://www.roofinspectionhawaii.com';
+import { LEGACY_REDIRECTS } from './src/config/redirects';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
@@ -35,7 +33,7 @@ export default defineConfig({
     isr: {
       expiration: 60 * 5,
       bypassToken: isrBypassToken,
-      exclude: [/^\/api(\/|$)/, '/sitemap.xml'],
+      exclude: [/^\/(api|massic-pilot|blog)(\/|$)/, '/sitemap.xml'],
     },
   }),
 
@@ -73,6 +71,9 @@ export default defineConfig({
 
   integrations: [
     mdx(),
+    massic({
+      guide: { enabled: true, layout: './src/layouts/MassicGuideLayout.astro' },
+    }),
     icon({
       include: {
         tabler: ['*'],
@@ -117,11 +118,6 @@ export default defineConfig({
       config: './src/config.yaml',
     }),
 
-    canonicalRedirects({
-      origin: CANONICAL_ORIGIN,
-      redirects: LEGACY_REDIRECTS,
-      caseVariants: CASE_VARIANT_REDIRECTS,
-    }),
   ],
 
   image: {

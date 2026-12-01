@@ -1,11 +1,6 @@
 {
+  "framework": "astro",
   "cleanUrls": true,
-  "crons": [
-    {
-      "path": "/api/reviews",
-      "schedule": "0 14 * * *"
-    }
-  ],
   "headers": [
     {
       "source": "/(.*)",

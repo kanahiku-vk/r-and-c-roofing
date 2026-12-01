@@ -1,5 +1,6 @@
 import { defineArrayMember, defineField, defineType } from 'sanity';
 import { ComposeIcon } from '@sanity/icons';
+import { massicHeroField, massicSectionMembers, massicSourceField } from '@massic/sections/sanity';
 import { relatedPageOptions } from '../objects/relatedPageOptions';
 
 export const blogPost = defineType({
@@ -12,6 +13,11 @@ export const blogPost = defineType({
     { name: 'related', title: 'Related pages' },
   ],
   fields: [
+    { ...massicHeroField, group: 'content' },
+    defineField({ name: 'massicBody', title: 'Massic article sections', type: 'array', group: 'content', of: massicSectionMembers }),
+    defineField({ name: 'seoTitle', title: 'Massic SEO title', type: 'string', group: 'content' }),
+    defineField({ name: 'seoDescription', title: 'Massic SEO description', type: 'text', group: 'content' }),
+    massicSourceField,
     defineField({
       name: 'title',
       title: 'Title',

@@ -1,0 +1,30 @@
+---
+import { MassicBody, MassicSection } from '@massic/sections/astro';
+import { isMassicSection } from '@massic/sections/core';
+import Layout from '~/layouts/PageLayout.astro';
+import { sanityClient } from '~/lib/sanity/client';
+
+const slug = Astro.params.slug;
+
+const page = slug && (await sanityClient.fetch<{
+  title: string;
+  seoTitle?: string;
+  seoDescription?: string;
+  massicHero?: unknown[];
+  sections?: unknown[];
+} | null>(
+  '*[_type == "sitePage" && path == $path][0]{title, seoTitle, seoDescription, massicHero, sections}',
+  { path: `/massic-pilot/${slug.replace(/\/+$/, '')}/` }
+));
+if (!page) {
+  Astro.response.status = 404;
+  return Astro.rewrite('/404');
+}
+
+const hero = page.massicHero?.find(isMassicSection);
+---
+
+<Layout metadata={{ title: page.seoTitle || page.title, description: page.seoDescription }}>
+  {hero ? <MassicSection section={hero} headingLevel={1} /> : <h1 class="mx-auto max-w-container px-5 py-10">{page.title}</h1>}
+  <MassicBody blocks={page.sections ?? []} />
+</Layout>

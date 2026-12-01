@@ -52,6 +52,8 @@ export const structure = (S: StructureBuilder) =>
 
       S.divider(),
 
+      S.documentTypeListItem('sitePage').title('Massic pages'),
+
       S.listItem()
         .title('Blog')
         .schemaType('blogPost')

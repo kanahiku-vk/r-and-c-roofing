@@ -1034,6 +1034,8 @@ function normalizeBlogPost(post: SanityBlogPost): BlogPost {
     excerpt,
     publishDate: post.publishDate,
     author: post.author,
+    massicHero: post.massicHero,
+    massicBody: post.massicBody,
     image: resolveContentImage(post.image as FetchedImage | undefined),
     relatedPages: (post.relatedPages ?? []).map((key) => key.replace(/^\/+/, '')).filter(Boolean),
     meta: {
@@ -1066,8 +1068,8 @@ function normalizeBlogPost(post: SanityBlogPost): BlogPost {
 const BLOG_POST_CARD_PROJECTION = /* groq */ `
   title,
   "slug": slug.current,
-  "metaTitle": coalesce(metaTitle, meta.title, title, ""),
-  "metaDescription": coalesce(metaDescription, meta.description, excerpt, ""),
+  "metaTitle": coalesce(metaTitle, seoTitle, meta.title, title, ""),
+  "metaDescription": coalesce(metaDescription, seoDescription, meta.description, excerpt, ""),
   excerpt,
   publishDate,
   author,
@@ -1083,6 +1085,8 @@ const BLOG_POST_CARD_PROJECTION = /* groq */ `
 
 const BLOG_POST_PROJECTION = /* groq */ `
   ${BLOG_POST_CARD_PROJECTION},
+  massicHero,
+  massicBody,
   body[] {
     ...,
     _type == "image" => {
