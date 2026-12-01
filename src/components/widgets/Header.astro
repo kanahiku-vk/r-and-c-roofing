@@ -72,9 +72,9 @@ const currentPath = `/${trimSlash(new URL(Astro.url).pathname)}`;
     <div class="absolute inset-0 bg-black"></div>
     <div
       class:list={[
-        'relative text-white py-3 px-3 md:px-6 mx-auto w-full flex items-center justify-between',
+        'relative text-white py-3 px-(--aw-layout-padding-x-mobile) md:px-(--aw-layout-padding-x) mx-auto w-full flex items-center justify-between',
         {
-          'max-w-[1400px]': !isFullWidth,
+          'max-w-(--aw-layout-max-width)': !isFullWidth,
         },
       ]}
     >

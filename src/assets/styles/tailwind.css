@@ -6,24 +6,6 @@
 
 @custom-variant intersect (&:not([no-intersect]));
 
-/* Massic sections follow the header grid and existing article type scale. */
-:root {
-  --ms-width: 1400px;
-  --ms-gutter-mobile: 0.75rem;
-  --ms-gutter-desktop: 1.5rem;
-  --ms-h1-mobile: 42px;
-  --ms-h1-desktop: 56px;
-  --ms-h2-mobile: 26px;
-  --ms-h2-desktop: 40px;
-  --ms-h4-mobile: 16px;
-  --ms-h4-desktop: 17px;
-  --ms-body-size-mobile: 16px;
-  --ms-body-size: 17px;
-  --ms-body-leading: 1.6;
-  --ms-space-desktop: 5rem;
-  --ms-reading-width: 72ch;
-}
-
 /* Disable faux-bold/italic. Headings use DM Sans Regular; Manrope still has
    real 200–800 faces for body and UI. */
 @layer base {
